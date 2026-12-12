@@ -1,7 +1,8 @@
+import os
 from flask import Flask, render_template, request, flash, redirect, url_for
 
 app = Flask(__name__)
-app.secret_key = "haidar_trust_secret_key" # Required for flashing messages
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key") # Required for flashing messages
 
 @app.route('/')
 def home():
@@ -22,4 +23,4 @@ def contact_form():
 
 if __name__ == '__main__':
     # Set debug=True for development; change to False for production
-    app.run(host = "0.0.0.0", port = 8000)// same port for local host Also
+    app.run(host = "0.0.0.0", port = 8000)  # same port for local host also
