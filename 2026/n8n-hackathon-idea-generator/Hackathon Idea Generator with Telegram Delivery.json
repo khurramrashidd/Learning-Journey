@@ -1,0 +1,241 @@
+{
+  "name": "Hackathon Idea Generator with Telegram Delivery",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=A user needs hackathon ideas for this problem:\n\n{{ $('Telegram Trigger').item.json.message.text }}\n\nReply with ONLY this, no other text:\n\n🏆 <b>HACKATHON IDEAS</b>\n\n<b>1️⃣ [6 word title]</b>\n📌 [10 word approach]\n🛠 Tool1, Tool2, Tool3\n⚡ [10 word differentiator]\n📊 Feasibility: [X]/10\n\n<b>2️⃣ [6 word title]</b>\n📌 [10 word approach]\n🛠 Tool1, Tool2, Tool3\n⚡ [10 word differentiator]\n📊 Feasibility: [X]/10\n\n<b>3️⃣ [6 word title]</b>\n📌 [10 word approach]\n🛠 Tool1, Tool2, Tool3\n⚡ [10 word differentiator]\n📊 Feasibility: [X]/10\n\nOutput ONLY the above. No intro. No conclusion. Max 800 characters total.",
+        "batching": {}
+      },
+      "id": "4c315836-ade3-4847-912b-837da0f31df8",
+      "name": "Generate Hackathon Ideas",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        912,
+        400
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "maxOutputTokens": 2000,
+          "temperature": 0.7
+        }
+      },
+      "id": "ecb48d0d-9ae8-4cbf-a47b-bf256d79c8e8",
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        624
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Cc3Vvv0BlACcwqkd",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "8ffcd4f0-ae9a-42db-8f65-cc9217afd7a5",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        400
+      ],
+      "webhookId": "c00037ea-18f9-4829-8d7e-b3dfb81e0d61",
+      "credentials": {
+        "telegramApi": {
+          "id": "ucuy6t9uPuk1sJjv",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $(\"Telegram Trigger\").item.json.message.chat.id }}"
+      },
+      "id": "da6bd74f-73dc-4983-89cb-9781ef07a38c",
+      "name": "Show Typing Indicator",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        400
+      ],
+      "webhookId": "3bce3900-e16f-4aaf-b135-d9c213559787",
+      "credentials": {
+        "telegramApi": {
+          "id": "ucuy6t9uPuk1sJjv",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Telegram Trigger\").item.json.message.chat.id }}",
+        "text": "⏳ Generating 3 hackathon ideas for you... Please wait.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3780bdf-df80-40c1-bd02-43916da4c17c",
+      "name": "Send Wait Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        688,
+        400
+      ],
+      "webhookId": "ee50165a-4ee2-4042-8859-95a9a101c912",
+      "credentials": {
+        "telegramApi": {
+          "id": "ucuy6t9uPuk1sJjv",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Telegram Trigger\").item.json.message.chat.id }}",
+        "text": "❌ Sorry, the AI is currently unavailable (rate limit or API issue). Please try again in 30 seconds.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "6d9be512-a8d9-4484-8b45-3180de79740f",
+      "name": "Send Error Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1264,
+        496
+      ],
+      "webhookId": "39fe9d76-4230-4ef1-8a1a-71584fa05e0c",
+      "credentials": {
+        "telegramApi": {
+          "id": "ucuy6t9uPuk1sJjv",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Telegram Trigger\").item.json.message.chat.id }}",
+        "text": "=🚀 **Hackathon Project Ideas**\n\n{{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "27ad95e9-8053-4778-a98c-1fde71e74329",
+      "name": "Send Ideas to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1264,
+        304
+      ],
+      "webhookId": "dae6e54a-135f-4aff-94e6-bfd79a8eed76",
+      "credentials": {
+        "telegramApi": {
+          "id": "ucuy6t9uPuk1sJjv",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Generate Hackathon Ideas": {
+      "main": [
+        [
+          {
+            "node": "Send Ideas to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Hackathon Ideas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Show Typing Indicator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show Typing Indicator": {
+      "main": [
+        [
+          {
+            "node": "Send Wait Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Wait Message": {
+      "main": [
+        [
+          {
+            "node": "Generate Hackathon Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "16babdbf-a520-4c07-9ce6-8c81ff4294e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4c69191a7cf6dcbd7a01564e3fc0cef8e80324177375c1ebe910a5a29575a153"
+  },
+  "nodeGroups": [],
+  "id": "dyHlCcW9Zyj1D5uk",
+  "tags": []
+}

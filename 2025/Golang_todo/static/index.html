@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Go Todo App</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input { padding: 8px; width: 250px; }
+        button { padding: 8px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Go Todo App</h1>
+
+    <input id="taskInput" placeholder="Enter task..." />
+    <button onclick="addTodo()">Add Todo</button>
+
+    <h2>Todo List</h2>
+    <ul id="todoList"></ul>
+
+    <script>
+        async function loadTodos() {
+            const res = await fetch("/todos");
+            const todos = await res.json();
+
+            const list = document.getElementById("todoList");
+            list.innerHTML = "";
+
+            todos.forEach(t => {
+                const li = document.createElement("li");
+                li.textContent = t.task;
+                list.appendChild(li);
+            });
+        }
+
+        async function addTodo() {
+            const task = document.getElementById("taskInput").value;
+
+            await fetch("/todos", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ task })
+            });
+
+            document.getElementById("taskInput").value = "";
+            loadTodos();
+        }
+
+        loadTodos();
+    </script>
+
+</body>
+</html>
