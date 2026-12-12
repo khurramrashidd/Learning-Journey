@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Gift Suggester</title>
+
+    <style>
+        body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+        .card { background: #f4f4f4; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        input, textarea, button { width: 100%; padding: 12px; margin-top: 10px; }
+        button { background: #0066ff; color: white; border: none; border-radius: 5px; }
+        .suggestion { padding: 10px 0; border-bottom: 1px solid #ccc; }
+        pre { background: #111; color: #0f0; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>🎁 Gift Suggester</h1>
+
+<div class="card">
+    <form action="/suggest" method="post">
+        <label>Who is the gift for?</label>
+        <input name="person" placeholder="Mom, Best friend, Teacher..." required>
+
+        <label>Context (optional)</label>
+        <textarea name="context" rows="3"></textarea>
+
+        <button type="submit">Suggest Gifts</button>
+    </form>
+</div>
+
+{{ if .Result }}
+<div class="card">
+    <h2>Suggestions</h2>
+
+    {{ range $i, $s := .Result }}
+    <div class="suggestion">
+        <strong>{{ add $i 1 }}. {{ $s.Item }}</strong>
+        <p>{{ $s.Reason }}</p>
+        <a href="{{ $s.BuyLink }}" target="_blank">Buy on Amazon</a>
+    </div>
+    {{ end }}
+</div>
+{{ end }}
+
+<div class="card">
+    <h3>Debug Output (Raw Gemini Response)</h3>
+    <pre>{{ .Raw }}</pre>
+
+    {{ if .Error }}
+    <p style="color:red;">Error: {{ .Error }}</p>
+    {{ end }}
+</div>
+
+</body>
+</html>

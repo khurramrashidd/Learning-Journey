@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <title>Gemini Summarizer</title>
+  <style>
+    body { font-family: sans-serif; width: 300px; padding: 10px; }
+    #apiKey { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+    button { margin: 4px 0; width: 100%; padding: 6px; }
+    #status { font-size: 0.9em; margin-top: 8px; }
+    #summary { margin-top: 10px; white-space: pre-wrap; max-height: 200px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h3>Gemini Content Summarizer</h3>
+  <textarea id="apiKey" rows="1" placeholder="Google API Key"></textarea>
+  <button id="saveKey">💾 Save API Key</button>
+  <button id="summarize">📝 Summarize Page</button>
+  <div id="status"></div>
+  <div id="summary"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

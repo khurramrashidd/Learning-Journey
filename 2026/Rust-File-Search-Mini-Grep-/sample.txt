@@ -1,0 +1,4 @@
+Rust is fast
+Rust is memory safe
+I love Rust
+Learning Rust is fun

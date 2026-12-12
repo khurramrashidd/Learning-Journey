@@ -1,0 +1,23 @@
+# 🔧 Rust build files
+/target/
+
+# 🔒 Cargo lock (optional for apps, keep for binaries)
+# Remove this line if you want to include Cargo.lock
+# Cargo.lock
+
+# 🧠 Rust incremental compilation
+**/*.rs.bk
+
+# 💻 IDE files
+.vscode/
+.idea/
+
+# 🪟 OS files
+.DS_Store
+Thumbs.db
+
+# 🧪 Logs
+*.log
+
+# 🔐 Environment variables
+.env
